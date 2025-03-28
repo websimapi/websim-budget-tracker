@@ -9,17 +9,59 @@
     <h1>Budget Tracker</h1>
 
     <div id="app">
+        <div id="global-error-display" class="status-message error" style="display: none; margin-bottom: 20px;"></div>
+
+        <section id="config-section">
+            <h2>Configuration</h2>
+            <div class="config-grid">
+                <div>
+                    <label for="initial-balance">Starting Balance (as of first transaction):</label>
+                    <input type="number" id="initial-balance" step="0.01" placeholder="0.00" title="The balance your account had just before your earliest recorded transaction.">
+                </div>
+                <div>
+                    <label for="pay-frequency">Pay Frequency:</label>
+                    <select id="pay-frequency">
+                        <option value="weekly">Weekly</option>
+                        <option value="bi-weekly">Bi-Weekly</option>
+                        <option value="semi-monthly">Semi-Monthly</option>
+                        <option value="monthly">Monthly</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="next-pay-date">Next Pay Date:</label>
+                    <input type="date" id="next-pay-date">
+                </div>
+                <div>
+                    <label for="base-pay">Usual Paycheck Amount:</label>
+                    <input type="number" id="base-pay" step="0.01" placeholder="0.00" title="The typical amount of one paycheck. Use recurring income for variations.">
+                </div>
+            </div>
+            <button id="save-config-btn">Save Configuration</button>
+            <p id="config-status" class="status-message" style="display: none;"></p>
+        </section>
+
         <section id="summary">
-            <h2>Summary</h2>
-            <p>Current Balance: <span id="current-balance">$0.00</span></p>
-            <p>Expected Income This Month: <span id="expected-income">$0.00</span></p>
-            <p>Total Expenses This Month: <span id="total-expenses">$0.00</span></p>
-            <p>Projected End of Month Balance: <span id="projected-balance">$0.00</span></p>
+            <h2>Summary for <span id="current-month-year">Month Year</span></h2>
+            <div class="summary-grid">
+                <p>Month Start Balance: <span id="month-start-balance">$0.00</span></p>
+                <p>Income Received: <span id="income-received">$0.00</span></p>
+                <p>Expenses Paid: <span id="expenses-paid">$0.00</span></p>
+                <p>Actual Current Balance: <span id="current-balance">$0.00</span></p>
+                <p>Expected Total Income: <span id="expected-income">$0.00</span></p>
+                <p>Remaining Expected Expenses: <span id="remaining-expenses">$0.00</span></p>
+                <p>Projected Month End Balance: <span id="projected-balance">$0.00</span></p>
+            </div>
         </section>
 
         <section id="transactions">
             <h2>Transactions</h2>
-            <button id="add-transaction-btn">Add Transaction</button>
+            <div class="transaction-controls">
+                <button id="add-transaction-btn">Add Transaction</button>
+                <div>
+                    <label for="filter-month">View Month:</label>
+                    <input type="month" id="filter-month" title="Filter transactions by Month">
+                </div>
+            </div>
             <table id="transaction-table">
                 <thead>
                     <tr>
@@ -34,59 +76,64 @@
                 <tbody id="transaction-list">
                     <!-- Transactions will be loaded here -->
                 </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="3">Totals for <span class="filter-month-display">Current Month</span>:</td>
+                        <td id="table-totals" colspan="3">
+                            <!-- Totals calculated by JS -->
+                        </td>
+                    </tr>
+                </tfoot>
             </table>
         </section>
 
-        <section id="config-section">
-            <h2>Configuration</h2>
-            <label for="pay-frequency">Pay Frequency:</label>
-            <select id="pay-frequency">
-                <option value="weekly">Weekly</option>
-                <option value="bi-weekly">Bi-Weekly</option>
-                <option value="semi-monthly">Semi-Monthly</option>
-                <option value="monthly">Monthly</option>
-            </select>
-            <br>
-            <label for="next-pay-date">Next Pay Date:</label>
-            <input type="date" id="next-pay-date">
-            <br>
-            <label for="base-pay">Base Pay Amount (per pay period):</label>
-            <input type="number" id="base-pay" step="0.01">
-            <br>
-            <label for="initial-balance">Initial Balance:</label>
-            <input type="number" id="initial-balance" step="0.01">
-            <br>
-            <button id="save-config-btn">Save Configuration</button>
-        </section>
-
-         <div id="transaction-modal" class="modal">
+        <div id="transaction-modal" class="modal">
             <div class="modal-content">
-                <span class="close-btn">&times;</span>
+                <span class="close-btn" title="Close">&times;</span>
                 <h2>Add/Edit Transaction</h2>
-                <form id="transaction-form">
+                <form id="transaction-form" novalidate>
                     <input type="hidden" id="transaction-id">
-                    <label for="transaction-date">Date:</label>
-                    <input type="date" id="transaction-date" required>
-                    <br>
-                    <label for="transaction-description">Description:</label>
-                    <input type="text" id="transaction-description" required>
-                    <br>
-                    <label for="transaction-category">Category:</label>
-                    <input type="text" id="transaction-category" list="category-suggestions" required>
-                    <datalist id="category-suggestions">
-                        <!-- Dynamic category suggestions -->
-                    </datalist>
-                    <br>
-                    <label for="transaction-amount">Amount:</label>
-                    <input type="number" id="transaction-amount" step="0.01" required>
-                    <br>
-                    <label for="transaction-type">Type:</label>
-                    <select id="transaction-type" required>
-                        <option value="expense">Expense</option>
-                        <option value="income">Income</option>
-                    </select>
-                    <br>
+                    <div>
+                        <label for="transaction-date">Date:</label>
+                        <input type="date" id="transaction-date" required>
+                    </div>
+                    <div>
+                        <label for="transaction-description">Description:</label>
+                        <input type="text" id="transaction-description" required placeholder="e.g., Coffee, Netflix Bill, Paycheck">
+                    </div>
+                    <div>
+                        <label for="transaction-category">Category:</label>
+                        <input type="text" id="transaction-category" list="category-suggestions" required placeholder="e.g., Groceries, Utilities, Salary">
+                        <datalist id="category-suggestions">
+                            <!-- Dynamic category suggestions -->
+                        </datalist>
+                    </div>
+                    <div>
+                        <label for="transaction-amount">Amount:</label>
+                        <input type="number" id="transaction-amount" step="0.01" min="0.01" required placeholder="0.00">
+                    </div>
+                    <div>
+                        <label for="transaction-type">Type:</label>
+                        <select id="transaction-type" required>
+                            <option value="expense">Expense</option>
+                            <option value="income">Income</option>
+                        </select>
+                    </div>
+                    <div class="recurring-section">
+                        <label>
+                            <input type="checkbox" id="transaction-recurring">
+                            Recurring Transaction?
+                        </label>
+                        <select id="transaction-recur-freq" disabled title="Select frequency if recurring">
+                            <option value="">Frequency...</option>
+                            <option value="weekly">Weekly</option>
+                            <option value="bi-weekly">Bi-Weekly</option>
+                            <option value="monthly">Monthly</option>
+                            <option value="yearly">Yearly</option>
+                        </select>
+                    </div>
                     <button type="submit" id="save-transaction-btn">Save Transaction</button>
+                    <p id="modal-status" class="status-message error"></p>
                 </form>
             </div>
         </div>
