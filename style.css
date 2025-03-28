@@ -1,0 +1,506 @@
+body {
+    font-family: sans-serif;
+    line-height: 1.6;
+    margin: 20px;
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+h1, h2 {
+    color: #333;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+#app {
+    max-width: 1000px;
+    margin: auto;
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+section {
+    margin-bottom: 30px;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    background-color: #f9f9f9;
+}
+
+#summary p {
+    font-size: 1.1em;
+    margin: 5px 0;
+}
+
+#summary span {
+    font-weight: bold;
+}
+
+#transactions table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+#transactions th, #transactions td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;
+}
+
+#transactions th {
+    background-color: #e9e9e9;
+}
+
+#transactions tbody tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+#transactions tbody tr:hover {
+    background-color: #f1f1f1;
+}
+
+button {
+    padding: 10px 15px;
+    background-color: #5cb85c;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-right: 5px;
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+    background-color: #4cae4c;
+}
+
+button.edit-btn {
+    background-color: #f0ad4e;
+}
+button.edit-btn:hover {
+    background-color: #ec971f;
+}
+
+button.delete-btn {
+    background-color: #d9534f;
+}
+button.delete-btn:hover {
+    background-color: #c9302c;
+}
+
+#add-transaction-btn {
+    margin-bottom: 15px;
+}
+
+#config-section label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+#config-section input,
+#config-section select {
+    width: calc(100% - 22px); /* Adjust for padding/border */
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+#save-config-btn {
+    margin-top: 10px;
+}
+
+
+/* Modal Styles */
+.modal {
+    display: none; /* Hidden by default */
+    position: fixed; /* Stay in place */
+    z-index: 1; /* Sit on top */
+    left: 0;
+    top: 0;
+    width: 100%; /* Full width */
+    height: 100%; /* Full height */
+    overflow: auto; /* Enable scroll if needed */
+    background-color: rgb(0,0,0); /* Fallback color */
+    background-color: rgba(0,0,0,0.4); /* Black w/ opacity */
+}
+
+.modal-content {
+    background-color: #fefefe;
+    margin: 15% auto; /* 15% from the top and centered */
+    padding: 20px;
+    border: 1px solid #888;
+    width: 80%; /* Could be more or less, depending on screen size */
+    max-width: 500px;
+    border-radius: 5px;
+    position: relative;
+}
+
+.close-btn {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    position: absolute;
+    top: 10px;
+    right: 15px;
+}
+
+.close-btn:hover,
+.close-btn:focus {
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+#transaction-form label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+#transaction-form input,
+#transaction-form select {
+     width: calc(100% - 22px); /* Adjust for padding/border */
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+#transaction-form button {
+    margin-top: 10px;
+    width: 100%;
+}
+
+:root {
+    --primary-color: #4CAF50; /* Green */
+    --secondary-color: #FFC107; /* Amber */
+    --danger-color: #F44336; /* Red */
+    --light-gray: #f4f4f4;
+    --medium-gray: #ddd;
+    --dark-gray: #333;
+    --white: #fff;
+    --border-radius: 5px;
+    --box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    background-color: var(--light-gray);
+    color: var(--dark-gray);
+    padding: 20px;
+}
+
+h1, h2 {
+    color: var(--dark-gray);
+    text-align: center;
+    margin-bottom: 1em;
+}
+
+h2 {
+    margin-top: 1.5em;
+    border-bottom: 1px solid var(--medium-gray);
+    padding-bottom: 0.3em;
+}
+
+#app {
+    max-width: 1100px;
+    margin: auto;
+    background: var(--white);
+    padding: 25px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+}
+
+section {
+    margin-bottom: 30px;
+    padding: 20px;
+    border: 1px solid var(--medium-gray);
+    border-radius: var(--border-radius);
+    background-color: #fdfdfd;
+}
+
+/* Configuration Section */
+#config-section .config-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+#config-section label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    font-size: 0.9em;
+}
+
+#config-section input,
+#config-section select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--medium-gray);
+    border-radius: var(--border-radius);
+    box-sizing: border-box; /* Include padding and border in element's total width/height */
+}
+
+#save-config-btn {
+    margin-top: 10px;
+}
+
+/* Summary Section */
+#summary .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 10px;
+}
+
+#summary p {
+    background-color: var(--light-gray);
+    padding: 10px;
+    border-radius: var(--border-radius);
+    margin: 0;
+    font-size: 1em;
+}
+
+#summary span {
+    font-weight: bold;
+    display: block; /* Make value appear below label */
+    font-size: 1.1em;
+    margin-top: 2px;
+}
+#current-month-year {
+    font-weight: normal;
+    font-size: 1em;
+}
+
+
+/* Transactions Section */
+#transactions .transaction-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+#transactions table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+#transactions th, #transactions td {
+    border: 1px solid var(--medium-gray);
+    padding: 10px 12px;
+    text-align: left;
+    vertical-align: middle;
+}
+
+#transactions th {
+    background-color: var(--light-gray);
+    font-weight: bold;
+}
+
+#transactions tbody tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+#transactions tbody tr:hover {
+    background-color: #f1f1f1;
+}
+
+#transactions tfoot {
+    font-weight: bold;
+}
+#transactions tfoot td {
+    background-color: var(--light-gray);
+}
+#table-totals span {
+    display: block;
+    font-size: 0.9em;
+    line-height: 1.4;
+}
+.income-total { color: green; }
+.expense-total { color: var(--danger-color); }
+.net-total { border-top: 1px solid var(--dark-gray); padding-top: 5px; margin-top: 5px;}
+
+
+/* Buttons */
+button {
+    padding: 10px 18px;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    font-size: 1em;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+button:hover {
+    background-color: #3e8e41; /* Darker green */
+}
+button:active {
+    transform: translateY(1px);
+}
+
+
+button.edit-btn {
+    background-color: var(--secondary-color);
+    color: var(--dark-gray);
+    margin-right: 5px;
+}
+button.edit-btn:hover {
+    background-color: #e0a800;
+}
+
+button.delete-btn {
+    background-color: var(--danger-color);
+}
+button.delete-btn:hover {
+    background-color: #c82333;
+}
+
+#add-transaction-btn {
+    background-color: #007bff; /* Blue */
+}
+#add-transaction-btn:hover {
+    background-color: #0056b3;
+}
+
+/* Filter Input */
+#filter-month {
+    padding: 8px;
+    border: 1px solid var(--medium-gray);
+    border-radius: var(--border-radius);
+}
+
+
+/* Modal Styles */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.5);
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+
+.modal-content {
+    background-color: var(--white);
+    margin: 10% auto;
+    padding: 25px 30px;
+    border: 1px solid #888;
+    width: 90%;
+    max-width: 550px;
+    border-radius: var(--border-radius);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    position: relative;
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from { transform: translateY(-30px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+
+.close-btn {
+    color: #aaa;
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 28px;
+    font-weight: bold;
+    line-height: 1;
+}
+
+.close-btn:hover,
+.close-btn:focus {
+    color: var(--dark-gray);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+#transaction-form div {
+    margin-bottom: 15px;
+}
+
+#transaction-form label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    font-size: 0.9em;
+}
+
+#transaction-form input[type="text"],
+#transaction-form input[type="number"],
+#transaction-form input[type="date"],
+#transaction-form select {
+     width: 100%;
+    padding: 10px;
+    border: 1px solid var(--medium-gray);
+    border-radius: var(--border-radius);
+     box-sizing: border-box;
+}
+#transaction-form input[type="checkbox"] {
+    margin-right: 5px;
+    vertical-align: middle;
+}
+#transaction-form select#transaction-recur-freq {
+    width: auto;
+    display: inline-block;
+    margin-left: 10px;
+    vertical-align: middle;
+}
+
+
+#transaction-form button[type="submit"] {
+    margin-top: 10px;
+    width: 100%;
+    padding: 12px;
+    font-size: 1.1em;
+}
+
+/* Status Messages */
+.status-message {
+    margin-top: 10px;
+    padding: 8px;
+    border-radius: var(--border-radius);
+    font-size: 0.9em;
+    text-align: center;
+}
+.status-message.success {
+    background-color: #d4edda; /* Light green */
+    color: #155724; /* Dark green */
+    border: 1px solid #c3e6cb;
+}
+.status-message.error {
+    background-color: #f8d7da; /* Light red */
+    color: #721c24; /* Dark red */
+    border: 1px solid #f5c6cb;
+    display: none; /* Hidden by default */
+}
+.status-message:empty {
+    display: none;
+}
+
